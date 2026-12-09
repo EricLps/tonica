@@ -9,6 +9,25 @@ export default defineConfig({
       // autoUpdate: o service worker novo assume sozinho, sem pedir confirmação.
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png'],
+      workbox: {
+        // Precache dos samples do piano (instrumento padrão): funciona offline desde a
+        // instalação. Por padrão o Workbox só inclui js/css/html, então listamos o mp3.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg}', 'samples/piano/*.mp3'],
+        // Padrão é 2 MiB por arquivo; os samples maiores podem passar disso.
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            // Instrumentos futuros (violão, guitarra): baixam na primeira vez e ficam em cache.
+            urlPattern: ({ url }) => url.pathname.startsWith('/samples/') && !url.pathname.startsWith('/samples/piano/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'samples-instrumentos',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
+        ],
+      },
       manifest: {
         name: 'Tônica',
         short_name: 'Tônica',
