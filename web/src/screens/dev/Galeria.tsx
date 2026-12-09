@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowUpDown, BookOpen, Bookmark, Hash, Layers, Music, Play, TrendingUp, Waypoints } from 'lucide-react';
 import { ChoiceCard } from '../../components/ChoiceCard/ChoiceCard';
 import { FactList } from '../../components/FactList/FactList';
@@ -14,10 +14,20 @@ import { SessionCard } from '../../components/SessionCard/SessionCard';
 import { StreakPill } from '../../components/StreakPill/StreakPill';
 import { TopProgress } from '../../components/TopProgress/TopProgress';
 import { WeekStrip } from '../../components/WeekStrip/WeekStrip';
+import { useAudio } from '../../audio/useAudio';
+import { chordMidi } from '../../theory/chords';
+import { scaleMidi } from '../../theory/scales';
 import { THEMES, useTheme, type ThemePreference } from '../../theme/useTheme';
 import styles from './Galeria.module.css';
 
 const OPCOES: ThemePreference[] = [...THEMES, 'auto'];
+const DO4 = 60;
+const STATUS_AUDIO = {
+  idle: 'Piano ainda não carregado',
+  loading: 'Carregando o piano…',
+  ready: 'Piano pronto',
+  error: 'Falha ao carregar os samples (confira public/samples/piano/)',
+} as const;
 
 function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -36,6 +46,13 @@ export function Galeria() {
   const { preference, theme, setPreference } = useTheme();
   const [sheetAberta, setSheetAberta] = useState(false);
   const [escolhida, setEscolhida] = useState<string | null>(null);
+  const audio = useAudio();
+  const { preload } = audio;
+
+  // Baixa os samples ao abrir a galeria; o toque em si só vem depois, num clique.
+  useEffect(() => {
+    void preload();
+  }, [preload]);
 
   return (
     <main className={styles.page}>
@@ -55,6 +72,49 @@ export function Galeria() {
           </button>
         ))}
       </div>
+
+      <Secao titulo="Áudio">
+        <Rotulo>{STATUS_AUDIO[audio.status]}{audio.playing ? ' · tocando' : ''}</Rotulo>
+        <div className={styles.linhaCentro}>
+          <PlayButton
+            state={audio.status === 'loading' ? 'loading' : audio.playing ? 'playing' : 'idle'}
+            onClick={() => void audio.play([DO4, DO4 + 4], { mode: 'melodic', gapMs: 600 })}
+          />
+        </div>
+        <Rotulo>piano: 3ª maior melódica (Dó → Mi) · acorde de Dó maior · escala de Dó maior</Rotulo>
+        <div className={styles.linhaCentro}>
+          <Button variant="secondary" onClick={() => void audio.play([DO4, DO4 + 4], { mode: 'melodic' })}>
+            3ª maior
+          </Button>
+          <Button variant="secondary" onClick={() => void audio.play(chordMidi(DO4, 'major'), { mode: 'harmonic' })}>
+            Dó maior
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => void audio.play(scaleMidi(DO4, 'major', true), { mode: 'melodic', gapMs: 400 })}
+          >
+            Escala de Dó
+          </Button>
+          <Button variant="danger" onClick={() => audio.stop()}>
+            Parar
+          </Button>
+        </div>
+        <Rotulo>efeitos de interface (volume próprio)</Rotulo>
+        <div className={styles.linhaCentro}>
+          <Button variant="success" onClick={() => void audio.playEffect('correct')}>
+            Acerto
+          </Button>
+          <Button variant="danger" onClick={() => void audio.playEffect('wrong')}>
+            Erro
+          </Button>
+          <Button variant="secondary" onClick={() => void audio.playEffect('complete')}>
+            Conclusão
+          </Button>
+          <Button variant="secondary" onClick={() => void audio.playEffect('star')}>
+            Estrela
+          </Button>
+        </div>
+      </Secao>
 
       <Secao titulo="Button">
         <Rotulo>primary · com ícone · largura total</Rotulo>
