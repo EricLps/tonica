@@ -16,6 +16,10 @@ export type Question = {
   options: Option[];
   answerId: string;
   explain: string; // "Dó → Mi · 4 semitons"
+  /** Nome do item na lista "Pra revisar" do resultado ("5ª justa ascendente") */
+  reviewLabel: string;
+  /** Como soa cada opção (id da opção → o que tocar). Usado pelo "Comparar" no erro. */
+  optionPlay?: Record<string, PlaySpec[]>;
 };
 
 export type AppEvent =
