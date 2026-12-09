@@ -1,0 +1,26 @@
+.list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 var(--edge-depth) 0 var(--edge);
+  margin-bottom: var(--edge-depth);
+}
+
+.item {
+  padding: 14px var(--space-4);
+  font-size: var(--fs-md);
+}
+
+.item + .item {
+  border-top: 2px solid var(--border);
+}
+
+.item em {
+  color: var(--accent-ink);
+  font-style: normal;
+  font-weight: var(--fw-bold);
+}

@@ -1,0 +1,56 @@
+.sheet {
+  /* o <dialog> vem com estilos do navegador: zeramos o que atrapalha */
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--space-2));
+  max-width: var(--content-max);
+  margin: auto auto var(--space-2);
+  padding: var(--space-3) var(--space-5) calc(var(--space-5) + var(--safe-bottom));
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sheet::backdrop {
+  background: var(--scrim);
+}
+
+.sheet[open] {
+  animation: subir var(--dur-base) var(--ease-out);
+}
+
+.sheet[open]::backdrop {
+  animation: aparecer var(--dur-base) var(--ease-out);
+}
+
+.grab {
+  width: 48px;
+  height: 6px;
+  margin: 0 auto var(--space-5);
+  border-radius: 3px;
+  background: var(--border);
+}
+
+/* desktop: vira modal no centro */
+@media (min-width: 900px) {
+  .sheet {
+    margin: auto;
+    padding-bottom: var(--space-6);
+  }
+  .sheet[open] {
+    animation-name: aparecer;
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,116 @@
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+
+.sub {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--text-2);
+}
+
+.temas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tema {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--edge);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.tema[aria-pressed='true'] {
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+}
+
+.secaoTitulo {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.rotulo {
+  margin-top: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.linha {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.linhaCentro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* cabeçalho provisório da folha; vira o SkillSheet depois */
+.sheetCabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--space-4);
+}
+
+.sheetAzulejo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--sk-intervalos-soft);
+  color: var(--sk-intervalos);
+}
+
+.sheetTitulo {
+  font-size: 26px;
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+
+/* simula a largura da tela para ver o FeedbackSheet como faixa de rodapé */
+.moldura {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  border: 2px solid var(--border);
+}
+
+.faixaRoxa {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+}

@@ -1,0 +1,75 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  /* reserva o espaço da base 3D, que é só sombra e não ocupa layout */
+  margin-bottom: var(--edge-depth);
+  transition:
+    transform var(--dur-fast),
+    box-shadow var(--dur-fast),
+    filter var(--dur-fast);
+  --base: var(--primary-press);
+  box-shadow: 0 var(--edge-depth) 0 var(--base);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(var(--edge-depth));
+  box-shadow: 0 0 0 var(--base);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.secondary {
+  --base: var(--edge);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.white {
+  --base: var(--primary-press);
+  background: var(--surface);
+  color: var(--primary-ink);
+}
+
+.success {
+  --base: var(--success-press);
+  background: var(--success);
+  color: var(--on-feedback);
+}
+
+.danger {
+  --base: var(--danger-press);
+  background: var(--danger);
+  color: var(--on-feedback);
+}
+
+.full {
+  display: flex;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled) {
+    transform: none;
+    box-shadow: 0 var(--edge-depth) 0 var(--base);
+    filter: brightness(0.92);
+  }
+}

@@ -1,0 +1,107 @@
+/* cada habilidade define só duas variáveis; o resto do CSS usa --c e --soft */
+.notas {
+  --c: var(--sk-notas);
+  --soft: var(--sk-notas-soft);
+}
+.intervalos {
+  --c: var(--sk-intervalos);
+  --soft: var(--sk-intervalos-soft);
+}
+.acordes {
+  --c: var(--sk-acordes);
+  --soft: var(--sk-acordes-soft);
+}
+.escalas {
+  --c: var(--sk-escalas);
+  --soft: var(--sk-escalas-soft);
+}
+.graus {
+  --c: var(--sk-graus);
+  --soft: var(--sk-graus-soft);
+}
+.harmonia {
+  --c: var(--sk-harmonia);
+  --soft: var(--sk-harmonia-soft);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 var(--edge-depth) 0 var(--edge);
+  /* reserva o espaço da base 3D */
+  margin-bottom: var(--edge-depth);
+  transition:
+    transform var(--dur-fast),
+    box-shadow var(--dur-fast);
+}
+
+.card:active {
+  transform: translateY(var(--edge-depth));
+  box-shadow: 0 0 0 var(--edge);
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--soft);
+  color: var(--c);
+}
+
+.title {
+  margin-top: var(--space-3);
+  font-size: 20px;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-bottom: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.track {
+  display: block;
+  width: 100%;
+  height: 10px;
+  /* margin-top: auto empurra barra e contador para o fim do card, então com
+     subtítulos de 1 ou 2 linhas as barras de cards vizinhos ficam alinhadas */
+  margin: auto 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c);
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+.count {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:active {
+    transform: none;
+    box-shadow: 0 var(--edge-depth) 0 var(--edge);
+    filter: brightness(0.95);
+  }
+}

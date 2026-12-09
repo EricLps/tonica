@@ -1,0 +1,15 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-full);
+  background: var(--sun-soft);
+  color: var(--sun-ink);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.flame {
+  color: var(--streak);
+}

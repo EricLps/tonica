@@ -1,0 +1,60 @@
+.sheet {
+  padding: var(--space-4) var(--space-5) calc(var(--space-3) + var(--safe-bottom));
+  animation: subir var(--dur-base) var(--ease-out);
+}
+
+.correct {
+  --cor: var(--success);
+  background: var(--success-bg);
+}
+
+.wrong {
+  --cor: var(--danger);
+  background: var(--danger-bg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--cor);
+  color: var(--on-feedback);
+}
+
+.detail {
+  margin: 6px 0 var(--space-3);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+/* sem detalhe, o botão ainda precisa de respiro em relação ao título */
+.header + .actions {
+  margin-top: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.continue {
+  flex: 1;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,20 @@
+.tile {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  margin: var(--space-5) auto var(--space-6);
+  border: 3px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  /* peça grande: base de 6 px como na referência (as pequenas usam --edge-depth) */
+  box-shadow: 0 6px 0 var(--edge);
+}
+
+.long {
+  font-size: 40px;
+}

@@ -1,0 +1,35 @@
+.strip {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border);
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.done {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary-ink);
+}
+
+.today {
+  border: 3px solid var(--primary);
+  color: var(--primary-ink);
+}
+
+/* future: usa o estilo base (anel --border, letra --text-3) */
+.future {
+  border-color: var(--border);
+}

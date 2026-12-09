@@ -1,0 +1,85 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 var(--edge-depth) 0 var(--primary-press);
+  /* a base 3D é sombra: reserva o espaço para o próximo elemento não encostar */
+  margin-bottom: var(--edge-depth);
+}
+
+/* círculo decorativo amarelo no canto superior direito */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -90px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: var(--radius-full);
+  background: var(--sun);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* tudo acima do círculo decorativo */
+.card > * {
+  position: relative;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* único lugar do app com maiúsculas, além do balão "COMEÇAR" */
+.caption {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--on-primary) 25%, transparent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.chipNew {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.title {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: 26px;
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+}
+
+.body {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+  opacity: 0.9;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.chips:empty {
+  display: none;
+}
