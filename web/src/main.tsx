@@ -4,6 +4,7 @@ import './styles/global.css';
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
+import { LicaoTeste } from './screens/LicaoTeste';
 import { Provisoria } from './screens/Provisoria';
 
 // import() dinâmico + checagem de DEV: o Vite remove a galeria do build de produção.
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Provisoria />} />
+        <Route path="/licao/teste" element={<LicaoTeste />} />
         {Galeria && (
           <Route
             path="/dev/componentes"
