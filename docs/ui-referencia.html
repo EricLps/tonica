@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tônica — referência de UI</title>
+<meta name="claude:search" content="Guia visual de um app pessoal de treino de ouvido e teoria musical no estilo Duolingo, claro, roxo e amarelo. Mostra seis telas em molduras de celular (início com sessão do dia, escolha entre aprender e praticar, trilha com estrelas, lição de teoria, questão com feedback e resultado), notas explicando cada decisão, os componentes e um seletor de quatro temas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/*
+  Tônica — design tokens
+  Paleta: roxo (principal) + amarelo (segunda cor) + rosa, verde-água, azul, laranja nas habilidades.
+  Tema ativo: atributo data-theme no <html>: claro (padrão) | escuro | amplificador | contraste
+  Regra: componentes só usam estas variáveis. Nunca cor hex direto em componente.
+*/
+
+:root,
+:root[data-theme="claro"] {
+  color-scheme: light;
+  --bg: #f7f6fc;
+  --surface: #ffffff;
+  --surface-2: #efedf8;        /* trilho da barra de progresso, botão voltar */
+  --border: #e6e2f3;
+  --edge: #dcd7ee;             /* "base" 3D embaixo de cards e botões brancos */
+  --text: #241f3d;
+  --text-2: #645e7f;
+  --text-3: #9e98b5;
+  --scrim: rgba(36, 31, 61, 0.45);
+
+  --primary: #7c5cff;          /* roxo: cor principal */
+  --primary-press: #5a3fd6;
+  --primary-soft: #efeaff;
+  --primary-ink: #5b3fd9;      /* texto roxo pequeno sobre branco */
+  --on-primary: #ffffff;
+
+  --sun: #ffc83d;              /* amarelo: segunda cor (destaques, chips, XP) */
+  --sun-press: #e0a400;
+  --sun-soft: #fff5d6;
+  --sun-ink: #7a5600;
+  --on-sun: #3b2a00;
+
+  --accent: #ff6fa8;           /* rosa: destaques no texto das lições */
+  --accent-ink: #d63c7c;
+
+  --success: #2fbf71;
+  --success-press: #1f9a58;
+  --success-bg: #e5f7ed;
+  --danger: #ff4b5c;
+  --danger-press: #d63546;
+  --danger-bg: #ffe8eb;
+  --on-feedback: #ffffff;
+
+  --streak: #ff9f1a;
+  --star: #ffc83d;
+  --star-off: #e6e2f3;
+  --locked: #e6e2f3;
+  --locked-press: #cfc8e6;
+  --locked-ink: #9e98b5;
+
+  /* habilidades: cor forte (ícone, progresso) + fundo suave (azulejo do ícone) */
+  --sk-notas: #f5b400;      --sk-notas-soft: #fff5d6;
+  --sk-intervalos: #7c5cff; --sk-intervalos-soft: #efeaff;
+  --sk-acordes: #ff6fa8;    --sk-acordes-soft: #ffe6f0;
+  --sk-escalas: #16b8a6;    --sk-escalas-soft: #dcf6f2;
+  --sk-graus: #3d8bff;      --sk-graus-soft: #e3eeff;
+  --sk-harmonia: #ff8a3d;   --sk-harmonia-soft: #ffeedf;
+
+  --key-white: #ffffff;
+  --key-black: #241f3d;
+}
+
+:root[data-theme="escuro"] {
+  color-scheme: dark;
+  --bg: #141127;
+  --surface: #1e1937;
+  --surface-2: #2a2448;
+  --border: #342c57;
+  --edge: #0a0816;
+  --text: #f1eefc;
+  --text-2: #b1a9cf;
+  --text-3: #7a7199;
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --primary: #9277ff;
+  --primary-press: #5f44d8;
+  --primary-soft: rgba(146, 119, 255, 0.16);
+  --primary-ink: #b8a6ff;
+  --on-primary: #ffffff;
+
+  --sun: #ffd25a;
+  --sun-press: #c99a00;
+  --sun-soft: rgba(255, 210, 90, 0.15);
+  --sun-ink: #ffd25a;
+  --on-sun: #2a1f00;
+
+  --accent: #ff8bbb;
+  --accent-ink: #ff9fc7;
+
+  --success: #3ccf7a;
+  --success-press: #23a35a;
+  --success-bg: rgba(60, 207, 122, 0.14);
+  --danger: #ff6b78;
+  --danger-press: #c93a48;
+  --danger-bg: rgba(255, 107, 120, 0.15);
+  --on-feedback: #0b1210;
+
+  --streak: #ffb347;
+  --star: #ffd25a;
+  --star-off: #342c57;
+  --locked: #2a2448;
+  --locked-press: #0a0816;
+  --locked-ink: #7a7199;
+
+  --sk-notas: #ffd25a;      --sk-notas-soft: rgba(255, 210, 90, 0.15);
+  --sk-intervalos: #9277ff; --sk-intervalos-soft: rgba(146, 119, 255, 0.16);
+  --sk-acordes: #ff8bbb;    --sk-acordes-soft: rgba(255, 139, 187, 0.15);
+  --sk-escalas: #3fd6c3;    --sk-escalas-soft: rgba(63, 214, 195, 0.15);
+  --sk-graus: #6aa8ff;      --sk-graus-soft: rgba(106, 168, 255, 0.15);
+  --sk-harmonia: #ffa366;   --sk-harmonia-soft: rgba(255, 163, 102, 0.15);
+
+  --key-white: #ece9f7;
+  --key-black: #0a0816;
+}
+
+:root[data-theme="amplificador"] {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #161618;
+  --surface-2: #232326;
+  --border: #2e2e33;
+  --edge: #000000;
+  --text: #f4f4f5;
+  --text-2: #a1a1aa;
+  --text-3: #71717a;
+  --scrim: rgba(0, 0, 0, 0.65);
+
+  --primary: #e5292f;
+  --primary-press: #a81c21;
+  --primary-soft: rgba(229, 41, 47, 0.15);
+  --primary-ink: #ff6b70;
+  --on-primary: #ffffff;
+
+  --sun: #facc15;
+  --sun-press: #b8940b;
+  --sun-soft: rgba(250, 204, 21, 0.14);
+  --sun-ink: #facc15;
+  --on-sun: #1a1400;
+  --streak: #fb923c;
+
+  --accent: #ff6b70;
+  --accent-ink: #ff8f93;
+
+  --success: #34d399;
+  --success-press: #1f9e70;
+  --success-bg: rgba(52, 211, 153, 0.13);
+  --danger: #fb923c;           /* laranja: vermelho já é a cor principal */
+  --danger-press: #c96a1f;
+  --danger-bg: rgba(251, 146, 60, 0.14);
+  --on-feedback: #0b0b0c;
+
+  --star: #facc15;
+  --star-off: #2e2e33;
+  --locked: #232326;
+  --locked-press: #000000;
+  --locked-ink: #71717a;
+
+  --sk-notas: #e5292f;      --sk-notas-soft: rgba(229, 41, 47, 0.15);
+  --sk-intervalos: #e5292f; --sk-intervalos-soft: rgba(229, 41, 47, 0.15);
+  --sk-acordes: #e5292f;    --sk-acordes-soft: rgba(229, 41, 47, 0.15);
+  --sk-escalas: #e5292f;    --sk-escalas-soft: rgba(229, 41, 47, 0.15);
+  --sk-graus: #e5292f;      --sk-graus-soft: rgba(229, 41, 47, 0.15);
+  --sk-harmonia: #e5292f;   --sk-harmonia-soft: rgba(229, 41, 47, 0.15);
+
+  --key-white: #e4e4e7;
+  --key-black: #0b0b0c;
+}
+
+:root[data-theme="contraste"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #1a1a1a;
+  --border: #ffffff;
+  --edge: #ffffff;
+  --text: #ffffff;
+  --text-2: #ffffff;
+  --text-3: #d4d4d4;
+  --scrim: rgba(0, 0, 0, 0.8);
+
+  --primary: #ffe600;
+  --primary-press: #b8a600;
+  --primary-soft: #1a1700;
+  --primary-ink: #ffe600;
+  --on-primary: #000000;
+
+  --sun: #ffe600;
+  --sun-press: #b8a600;
+  --sun-soft: #1a1700;
+  --sun-ink: #ffe600;
+  --on-sun: #000000;
+  --streak: #ffe600;
+
+  --accent: #7fdbff;
+  --accent-ink: #7fdbff;
+
+  --success: #00ff7f;
+  --success-press: #00b35a;
+  --success-bg: #002b16;
+  --danger: #ff4d4d;
+  --danger-press: #b30000;
+  --danger-bg: #2b0000;
+  --on-feedback: #000000;
+
+  --star: #ffe600;
+  --star-off: #555555;
+  --locked: #1a1a1a;
+  --locked-press: #555555;
+  --locked-ink: #d4d4d4;
+
+  --sk-notas: #ffffff;      --sk-notas-soft: #1a1a1a;
+  --sk-intervalos: #ffffff; --sk-intervalos-soft: #1a1a1a;
+  --sk-acordes: #ffffff;    --sk-acordes-soft: #1a1a1a;
+  --sk-escalas: #ffffff;    --sk-escalas-soft: #1a1a1a;
+  --sk-graus: #ffffff;      --sk-graus-soft: #1a1a1a;
+  --sk-harmonia: #ffffff;   --sk-harmonia-soft: #1a1a1a;
+
+  --key-white: #ffffff;
+  --key-black: #000000;
+}
+
+/* ---------- tokens que não mudam com o tema ---------- */
+:root {
+  --font: "Nunito Variable", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: 13px;   /* contadores, chips */
+  --fs-sm: 15px;   /* subtítulos de card, rótulo laranja */
+  --fs-md: 17px;   /* corpo, opções, botões */
+  --fs-lg: 22px;   /* títulos de card e de folha */
+  --fs-xl: 30px;   /* título de tela ("Pronto pra treinar?") */
+  --fs-hero: 56px; /* letra da nota no KeyTile */
+
+  --fw-regular: 600;
+  --fw-bold: 800;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;    /* botões, cards de opção */
+  --radius-lg: 24px;    /* cards de habilidade e de sessão */
+  --radius-xl: 32px;    /* folha (sheet) */
+  --radius-full: 999px;
+
+  --edge-depth: 4px;    /* altura da base 3D de cards e botões */
+  --tap: 52px;          /* altura mínima de botão */
+  --content-max: 520px;
+  --nav-h: 72px;
+
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+</style>
+<style>
+/* VOICE: treinador amigável; claro, direto, encorajador.
+   IDEA: paleta roxo + amarelo; um app de treino diário estilo Duolingo, com sessão do dia e trilhas por habilidade.
+   PICTURE: as seis telas reais em molduras de celular, cada uma com notas de implementação.
+   COLOUR and TYPE: tokens do próprio app (claro, roxo e amarelo), Nunito 600/800.
+   LAYOUT: barra de temas, grade de telas com notas, depois os componentes isolados. */
+.wrap{max-width:1240px;margin:0 auto;padding:var(--space-6) max(4vw,16px) var(--space-8)}
+.top{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:end;justify-content:space-between;margin-bottom:var(--space-6)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+.lead{color:var(--text-2);margin:var(--space-2) 0 0;max-width:62ch}
+h2{font-size:var(--fs-lg);font-weight:800;margin:var(--space-8) 0 var(--space-2)}
+.note{color:var(--text-2);font-size:var(--fs-sm);margin:0 0 var(--space-4);max-width:70ch}
+.themes{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.themes button{min-height:44px;padding:0 var(--space-4);border-radius:var(--radius-full);border:2px solid var(--border);background:var(--surface);cursor:pointer;font-weight:800;font-size:var(--fs-sm);box-shadow:0 3px 0 var(--edge)}
+.themes button[aria-pressed=true]{border-color:var(--primary);color:var(--primary-ink)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.f{fill:currentColor;stroke:none}
+
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-7) var(--space-6);align-items:start}
+.phone{background:var(--bg);border:2px solid var(--border);border-radius:36px;overflow:hidden;position:relative;height:700px;display:flex;flex-direction:column;max-width:360px;width:100%;margin:0 auto}
+.scr>*{flex-shrink:0}
+.scr{flex:1;overflow:hidden;padding:20px 18px 0;display:flex;flex-direction:column;position:relative}
+.anno{max-width:360px;margin:12px auto 0}
+.anno b{display:block;font-size:var(--fs-md)}
+.anno ul{margin:6px 0 0;padding-left:18px;color:var(--text-2);font-size:var(--fs-sm)}
+.anno li{margin:3px 0}
+
+/* peças */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:var(--tap);padding:0 var(--space-5);border:0;border-radius:var(--radius-md);font-weight:800;font-size:var(--fs-md);cursor:pointer;background:var(--primary);color:var(--on-primary);box-shadow:0 var(--edge-depth) 0 var(--primary-press);transition:transform var(--dur-fast),box-shadow var(--dur-fast);margin-bottom:var(--edge-depth);width:100%}
+.btn:active{transform:translateY(var(--edge-depth));box-shadow:0 0 0 transparent}
+.btn.sec{background:var(--surface);color:var(--text);border:2px solid var(--border);box-shadow:0 var(--edge-depth) 0 var(--edge)}
+.btn.white{background:var(--surface);color:var(--primary-ink);box-shadow:0 var(--edge-depth) 0 var(--primary-press)}
+.btn.ok{background:var(--success);color:var(--on-feedback);box-shadow:0 var(--edge-depth) 0 var(--success-press)}
+.btn.bad{background:var(--danger);color:var(--on-feedback);box-shadow:0 var(--edge-depth) 0 var(--danger-press)}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 var(--edge-depth) 0 var(--edge)}
+.tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--c);flex:none}
+.tile svg.i{width:28px;height:28px}
+.back{width:46px;height:46px;border-radius:var(--radius-sm);background:var(--surface-2);display:grid;place-items:center;color:var(--text-2);border:0;flex:none}
+.tp{display:flex;align-items:center;gap:14px}
+.bar{height:14px;border-radius:var(--radius-full);background:var(--surface-2);overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;border-radius:inherit;background:var(--primary)}
+.thin{height:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius-full);padding:6px 12px;font-weight:800;font-size:var(--fs-xs)}
+.lbl{font-size:var(--fs-sm);font-weight:800;color:var(--primary-ink)}
+.ttl{font-size:var(--fs-xl);font-weight:800;line-height:1.1;margin:4px 0 0;text-wrap:balance}
+.sub{color:var(--text-2)}
+.nav{display:flex;justify-content:space-around;border-top:2px solid var(--border);background:var(--surface);padding:10px 4px calc(12px + var(--safe-bottom))}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--text-3)}
+.nav span.on{color:var(--primary)}
+.nav svg.i{width:26px;height:26px}
+.sk-notas{--c:var(--sk-notas);--soft:var(--sk-notas-soft)}
+.sk-intervalos{--c:var(--sk-intervalos);--soft:var(--sk-intervalos-soft)}
+.sk-acordes{--c:var(--sk-acordes);--soft:var(--sk-acordes-soft)}
+.sk-escalas{--c:var(--sk-escalas);--soft:var(--sk-escalas-soft)}
+.sk-graus{--c:var(--sk-graus);--soft:var(--sk-graus-soft)}
+.sk-harmonia{--c:var(--sk-harmonia);--soft:var(--sk-harmonia-soft)}
+.pri{--c:var(--primary);--soft:var(--primary-soft)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2.5c1.2 4 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4 2.2-5.6.6 1.6 1.6 2.4 2.6 2.6-.4-2.8-.2-5.4.7-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2.8 2.9 5.9 6.4.9-4.6 4.5 1.1 6.4L12 17.5l-5.8 3 1.1-6.4-4.6-4.5 6.4-.9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5zM12 6v13.5"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M14 4v11.5"/><ellipse cx="10.5" cy="16.5" rx="3.5" ry="3" fill="currentColor"/></symbol>
+  <symbol id="notes" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11"/><ellipse cx="6.5" cy="17.5" rx="2.5" ry="2.2" fill="currentColor"/><ellipse cx="17.5" cy="15.5" rx="2.5" ry="2.2" fill="currentColor"/></symbol>
+  <symbol id="chord" viewBox="0 0 24 24"><path d="M15 3v13"/><ellipse cx="12.5" cy="17" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="12.5" cy="12.5" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="12.5" cy="8" rx="2.6" ry="2" fill="currentColor"/></symbol>
+  <symbol id="stairs" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+  <symbol id="degree" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9l2.5-1.5V16"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><rect x="3" y="11" width="4.5" height="9" rx="1.2" fill="currentColor" stroke="none"/><rect x="9.8" y="6" width="4.5" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="16.5" y="3" width="4.5" height="17" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M9 3v7a3 3 0 0 0 6 0V3M12 13v8"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="slow" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4-6 4z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<div class="wrap">
+<div class="top">
+  <div>
+    <h1>Tônica: referência de UI</h1>
+    <p class="lead">As seis telas principais com os tokens reais, cada uma com notas de implementação para o Claude Code. Troque o tema para conferir os quatro.</p>
+  </div>
+  <div class="themes" role="group" aria-label="Tema">
+    <button data-t="claro" aria-pressed="true">Claro</button>
+    <button data-t="escuro" aria-pressed="false">Escuro</button>
+    <button data-t="amplificador" aria-pressed="false">Amplificador</button>
+    <button data-t="contraste" aria-pressed="false">Contraste</button>
+  </div>
+</div>
+
+<section class="screens" aria-label="Telas">
+
+<!-- 1 HOME -->
+<div>
+<style>
+.hello{display:flex;justify-content:space-between;align-items:flex-start}
+.streak{background:var(--sun-soft);color:var(--streak);font-size:var(--fs-md);padding:8px 14px}
+.streak span{color:var(--sun-ink)}
+.week{display:flex;justify-content:space-between;margin:14px 0 16px}
+.week i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:var(--fs-sm);border:2px solid var(--border);color:var(--text-3)}
+.week i.d{background:var(--primary-soft);border-color:transparent;color:var(--primary-ink)}
+.week i.t{border:3px solid var(--primary);color:var(--primary-ink)}
+.sess{background:var(--primary);color:var(--on-primary);border-radius:var(--radius-lg);padding:18px;box-shadow:0 var(--edge-depth) 0 var(--primary-press);position:relative;overflow:hidden}
+.sess::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--sun);opacity:.28;right:-80px;top:-90px}
+.sess .chip.y{background:var(--sun);color:var(--on-sun)}
+.sess .cap{font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.sess .chip{background:rgba(255,255,255,.25)}
+.sess h3{font-size:24px;font-weight:800;margin:6px 0 4px;line-height:1.15}
+.sess p{margin:0 0 12px;font-size:var(--fs-sm);opacity:.92}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+.skc{padding:14px}
+.skc b{display:block;font-size:18px;margin-top:10px}
+.skc small{display:block;color:var(--text-2);font-size:var(--fs-sm)}
+.skc .bar{margin:10px 0 6px}
+.skc .bar>i{background:var(--c)}
+.h3{font-size:var(--fs-lg);font-weight:800;margin:20px 0 0}
+</style>
+<div class="phone" id="home">
+  <div class="scr">
+    <div class="hello">
+      <div><div class="sub">Boa noite</div><div class="ttl">Pronto pra treinar?</div></div>
+      <span class="chip streak"><svg class="i"><use href="#flame"/></svg><span class="num">4</span></span>
+    </div>
+    <div class="week num" aria-label="Semana"><i class="d">D</i><i class="d">S</i><i class="t">T</i><i>Q</i><i>Q</i><i>S</i><i>S</i></div>
+    <div class="sess">
+      <div style="display:flex;justify-content:space-between;align-items:center;position:relative">
+        <span class="cap">Sessão de hoje</span>
+        <span class="chip"><svg class="i" style="width:16px;height:16px"><use href="#clock"/></svg>~5 min</span>
+      </div>
+      <h3 style="position:relative">Revisão + terças</h3>
+      <p style="position:relative">8 revisões das suas notas fracas e 4 itens novos.</p>
+      <div style="display:flex;gap:8px;margin-bottom:14px;position:relative"><span class="chip y"><svg class="i" style="width:16px;height:16px"><use href="#plus"/></svg>4 novos</span><span class="chip">8 revisões</span></div>
+      <button class="btn white" style="position:relative"><svg class="i" style="color:var(--primary)"><use href="#play"/></svg>Começar sessão</button>
+    </div>
+    <div class="h3">Treinar uma habilidade</div>
+    <div class="skills">
+      <div class="card skc sk-notas"><div class="tile"><svg class="i"><use href="#note"/></svg></div><b>Notas</b><small>Dar nome ao som</small><div class="bar thin"><i style="width:10%"></i></div><small class="num">3 de 32 lições</small></div>
+      <div class="card skc sk-intervalos"><div class="tile"><svg class="i"><use href="#notes"/></svg></div><b>Intervalos</b><small>Distância entre notas</small><div class="bar thin"><i style="width:0%"></i></div><small class="num">0 de 42 lições</small></div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Abas"><span class="on"><svg class="i"><use href="#play"/></svg>Treinar</span><span><svg class="i"><use href="#chart"/></svg>Progresso</span><span><svg class="i"><use href="#fork"/></svg>Afinar</span><span><svg class="i"><use href="#gear"/></svg>Ajustes</span></nav>
+</div>
+<div class="anno"><b>1. Treinar (Home)</b><ul>
+<li>Saudação muda com a hora; título 30/800.</li>
+<li>WeekStrip: feito = preenchido roxo suave, hoje = anel roxo.</li>
+<li>SessionCard roxo com toques de amarelo (círculo decorativo e chip de novos) é o CTA principal: mistura revisões vencidas (repetição espaçada) com itens novos.</li>
+<li>SkillCards em 2 colunas; a cor da habilidade aparece só no azulejo e na barra.</li>
+</ul></div>
+</div>
+
+<!-- 2 SHEET -->
+<div>
+<style>
+.dim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;background:var(--surface);border-radius:var(--radius-xl);padding:12px 18px 22px}
+.grab{width:48px;height:6px;border-radius:3px;background:var(--border);margin:0 auto 18px}
+.choice{display:flex;align-items:center;gap:14px;padding:14px;margin-top:14px}
+.choice b{display:block;font-size:18px}
+.choice small{color:var(--text-2);font-size:var(--fs-sm)}
+.choice.o{background:var(--primary);border-color:var(--primary);color:var(--on-primary);box-shadow:0 var(--edge-depth) 0 var(--primary-press)}
+.choice.o small{color:inherit;opacity:.9}
+.choice.o .tile{background:rgba(255,255,255,.22);color:var(--on-primary)}
+</style>
+<div class="phone">
+  <div class="scr" style="opacity:.9">
+    <div class="sub">Boa noite</div><div class="ttl">Pronto pra treinar?</div>
+    <div class="h3" style="margin-top:28px">Treinar uma habilidade</div>
+    <div class="skills"><div class="card skc sk-acordes"><div class="tile"><svg class="i"><use href="#chord"/></svg></div><b>Acordes</b></div><div class="card skc sk-escalas"><div class="tile"><svg class="i"><use href="#stairs"/></svg></div><b>Escalas</b></div></div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet sk-intervalos" role="dialog" aria-label="Intervalos">
+    <div class="grab"></div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="tile" style="width:64px;height:64px;border-radius:18px"><svg class="i"><use href="#notes"/></svg></div>
+      <div><div style="font-size:24px;font-weight:800;line-height:1.1">Intervalos</div><div class="sub">Como você quer treinar?</div></div>
+    </div>
+    <div class="card choice pri"><div class="tile"><svg class="i"><use href="#book"/></svg></div><div style="flex:1"><b>Aprender</b><small class="num">0 de 42 lições</small></div><svg class="i" style="color:var(--text-3)"><use href="#right"/></svg></div>
+    <div class="card choice o"><div class="tile"><svg class="i"><use href="#play"/></svg></div><div style="flex:1"><b>Praticar</b><small>Quiz cronometrado com o que você já aprendeu</small></div><svg class="i"><use href="#right"/></svg></div>
+  </div>
+</div>
+<div class="anno"><b>2. Escolher: Aprender ou Praticar</b><ul>
+<li>Sheet de baixo com alça; o fundo escurece com --scrim; fecha arrastando ou tocando fora.</li>
+<li>Aprender (branco) leva à trilha; Praticar (roxo) é o quiz cronometrado.</li>
+<li>Praticar só usa itens já desbloqueados na trilha daquela habilidade.</li>
+</ul></div>
+</div>
+
+<!-- 3 TRILHA -->
+<div>
+<style>
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px;flex:1}
+.nd{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:0;background:var(--primary);color:var(--on-primary);box-shadow:0 6px 0 var(--primary-press)}
+.nd svg.i{width:34px;height:34px}
+.nd.lk{background:var(--locked);color:var(--locked-ink);box-shadow:0 6px 0 var(--locked-press)}
+.stars{display:flex;gap:2px;color:var(--star);margin:8px 0 6px}
+.stars svg.i{width:20px;height:20px}
+.stars .off{color:var(--star-off)}
+.halo{padding:14px;border-radius:50%;background:var(--primary-soft)}
+.bal{position:relative;background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:6px 16px;font-weight:800;color:var(--primary-ink);letter-spacing:.04em;margin-bottom:6px;box-shadow:0 3px 0 var(--edge)}
+.det{background:var(--primary-soft);border-radius:var(--radius-lg);padding:16px;width:100%;margin-top:10px}
+.det h4{font-size:var(--fs-lg);font-weight:800;margin:0}
+.det p{margin:4px 0 14px;color:var(--text-2);font-size:var(--fs-sm)}
+</style>
+<div class="phone">
+  <div class="scr">
+    <div class="tp"><button class="back" aria-label="Voltar"><svg class="i"><use href="#left"/></svg></button><div class="bar"><i style="width:7%"></i></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px"><div class="ttl" style="margin:0">Intervalos</div><span class="sub num" style="font-weight:800">3 de 42</span></div>
+    <div class="path">
+      <button class="nd" style="transform:translateX(-50px)" aria-label="Lição 2, 2 estrelas"><svg class="i"><use href="#check"/></svg></button>
+      <div class="stars" style="transform:translateX(-50px)"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i off"><use href="#star"/></svg></div>
+      <div style="display:flex;flex-direction:column;align-items:center;transform:translateX(44px)">
+        <div class="bal">COMEÇAR</div>
+        <div class="halo"><button class="nd" aria-label="Lição 3, atual"><svg class="i"><use href="#star"/></svg></button></div>
+      </div>
+      <div class="det">
+        <h4>3. A terça maior</h4>
+        <p>Quatro semitons. É ela que deixa um acorde com cara alegre.</p>
+        <button class="btn"><svg class="i"><use href="#play"/></svg>Começar lição</button>
+        <button class="btn sec" style="margin-top:8px"><svg class="i" style="width:20px;height:20px"><use href="#bookmark"/></svg>Marcar pra revisar</button>
+      </div>
+      <button class="nd lk" style="margin-top:14px" aria-label="Bloqueada"><svg class="i"><use href="#lock"/></svg></button>
+    </div>
+  </div>
+</div>
+<div class="anno"><b>3. Trilha da habilidade</b><ul>
+<li>Tela cheia: voltar + barra de progresso da habilidade; título e "3 de 42".</li>
+<li>Nós de 76 px em zigue-zague; estrelas (0–3) embaixo dos concluídos.</li>
+<li>Nó atual: estrela, halo suave e balão "COMEÇAR".</li>
+<li>Tocar num nó abre o NodeDetailCard logo abaixo dele.</li>
+</ul></div>
+</div>
+
+<!-- 4 APRENDER -->
+<div>
+<style>
+.key{width:140px;height:140px;margin:18px auto 22px;border-radius:28px;background:var(--surface);border:3px solid var(--border);box-shadow:0 6px 0 var(--edge);display:grid;place-items:center;font-size:var(--fs-hero);font-weight:800;color:var(--primary)}
+.facts{padding:0;overflow:hidden}
+.facts p{margin:0;padding:14px 16px;font-size:var(--fs-md);border-top:2px solid var(--border)}
+.facts p:first-child{border-top:0}
+.facts em{font-style:normal;font-weight:800;color:var(--accent-ink)}
+.foot{margin-top:auto;padding:12px 0 18px}
+</style>
+<div class="phone">
+  <div class="scr">
+    <div class="tp"><button class="back" aria-label="Voltar"><svg class="i"><use href="#left"/></svg></button><div class="bar"><i style="width:14%"></i></div></div>
+    <div class="lbl" style="margin-top:18px">Aprender · 1 de 7</div>
+    <div class="ttl">Mi, a terça que ilumina</div>
+    <div class="key">Mi</div>
+    <div class="card facts">
+      <p>Contando a partir do Dó: Dó, Ré, <em>Mi</em>. Ele é o <em>3º grau</em>.</p>
+      <p>Fica no meio do caminho entre o Dó e o Sol.</p>
+      <p>É a nota que faz o acorde de Dó soar <em>maior</em>.</p>
+    </div>
+    <div class="foot"><button class="btn">Próximo</button></div>
+  </div>
+</div>
+<div class="anno"><b>4. Aprender (teoria)</b><ul>
+<li>Rótulo roxo "Aprender · 1 de 7" + título com apelido para o conceito.</li>
+<li>Bloco visual no centro: KeyTile (aqui), MiniKeyboard ou PlayButton.</li>
+<li>FactList: 2–4 frases curtas, destaques em rosa 800.</li>
+<li>Botão "Próximo" fixo embaixo, largura total.</li>
+</ul></div>
+</div>
+
+<!-- 5 LIÇÃO -->
+<div>
+<style>
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{min-height:60px;border-radius:var(--radius-md);border:2px solid var(--border);background:var(--surface);box-shadow:0 var(--edge-depth) 0 var(--edge);font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;cursor:pointer;margin-bottom:var(--edge-depth);color:var(--text)}
+.opt .k{position:absolute;left:9px;top:6px;font-size:11px;color:var(--text-3)}
+.opt.sel{border-color:var(--accent);color:var(--accent-ink);box-shadow:0 var(--edge-depth) 0 var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.opt.ok{border-color:var(--success);background:var(--success-bg);color:var(--success);box-shadow:0 var(--edge-depth) 0 var(--success-press)}
+.opt.bad{border-color:var(--danger);background:var(--danger-bg);color:var(--danger);box-shadow:0 var(--edge-depth) 0 var(--danger-press)}
+.opt.dm{opacity:.45}
+.pb{width:96px;height:96px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);box-shadow:0 6px 0 var(--primary-press);display:grid;place-items:center;position:relative}
+.pb svg.i{width:42px;height:42px}
+.rp{width:56px;height:56px;border-radius:50%;border:2px solid var(--border);background:var(--surface);color:var(--text-2);display:grid;place-items:center;box-shadow:0 4px 0 var(--edge)}
+.fb{background:var(--danger-bg);margin:auto -18px 0;padding:16px 18px 18px}
+.fb .h{display:flex;align-items:center;gap:10px;color:var(--danger);font-size:var(--fs-lg);font-weight:800}
+.fb .h i{width:34px;height:34px;border-radius:50%;background:var(--danger);color:var(--on-feedback);display:grid;place-items:center}
+.fb p{margin:6px 0 12px;color:var(--text-2);font-size:var(--fs-sm)}
+</style>
+<div class="phone">
+  <div class="scr">
+    <div class="tp"><button class="back" aria-label="Sair"><svg class="i"><use href="#x"/></svg></button><div class="bar"><i style="width:60%"></i></div></div>
+    <div class="lbl" style="margin-top:18px">Intervalos · 6 de 10</div>
+    <div class="ttl">Qual é o intervalo?</div>
+    <div class="sub" style="margin:2px 0 18px">Ascendente · piano</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:22px">
+      <button class="pb" aria-label="Ouvir"><svg class="i"><use href="#vol"/></svg></button>
+      <button class="rp" aria-label="Ouvir devagar"><svg class="i"><use href="#slow"/></svg></button>
+    </div>
+    <div class="opts">
+      <button class="opt bad"><svg class="i" style="width:20px;height:20px"><use href="#x"/></svg>3ª menor</button>
+      <button class="opt ok"><svg class="i" style="width:20px;height:20px"><use href="#check"/></svg>3ª maior</button>
+      <button class="opt dm"><span class="k">3</span>4ª justa</button>
+      <button class="opt dm"><span class="k">4</span>5ª justa</button>
+    </div>
+    <div class="fb" aria-live="polite">
+      <div class="h"><i><svg class="i" style="width:20px;height:20px"><use href="#x"/></svg></i>Quase</div>
+      <p>Era uma 3ª maior: Dó → Mi, 4 semitons. A menor tem 3.</p>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:10px"><button class="btn sec" style="width:auto;padding:0 16px">Comparar</button><button class="btn bad">Continuar</button></div>
+    </div>
+  </div>
+</div>
+<div class="anno"><b>5. Lição (questão)</b><ul>
+<li>Som toca sozinho ao abrir a questão; PlayButton 96 px + repetir devagar.</li>
+<li>Opções brancas 3D; selecionada em rosa; certa em verde, errada em vermelho, resto apagado.</li>
+<li>FeedbackSheet ocupa o rodapé; no erro, "Comparar" toca a sua e a certa.</li>
+<li>Atalhos: espaço, 1–4, Enter, Esc.</li>
+</ul></div>
+</div>
+
+<!-- 6 RESULTADO -->
+<div>
+<style>
+.bigst{display:flex;justify-content:center;gap:6px;color:var(--star);margin:36px 0 10px}
+.bigst svg.i{width:62px;height:62px}
+.bigst .m{transform:translateY(-14px)}
+.bigst .off{color:var(--star-off)}
+.st{border:2px solid var(--sc);border-radius:var(--radius-md);overflow:hidden;text-align:center;box-shadow:0 4px 0 var(--sc)}
+.st small{display:block;padding:5px;font-size:var(--fs-xs);font-weight:800;color:var(--on-primary);background:var(--sc)}
+.st b{display:block;padding:10px 4px;font-size:var(--fs-lg);color:var(--sc);background:var(--surface)}
+.rev{margin-top:20px}
+.rev div{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-top:2px solid var(--border);font-size:var(--fs-sm)}
+.rev div:first-child{border-top:0}
+</style>
+<div class="phone">
+  <div class="scr" style="text-align:center">
+    <div class="bigst" aria-label="2 de 3 estrelas"><svg class="i"><use href="#star"/></svg><svg class="i m"><use href="#star"/></svg><svg class="i off"><use href="#star"/></svg></div>
+    <div class="ttl">Lição concluída</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px">
+      <div class="st" style="--sc:var(--sun-press)"><small>XP</small><b class="num">+85</b></div>
+      <div class="st" style="--sc:var(--success)"><small>Acertos</small><b class="num">8/10</b></div>
+      <div class="st" style="--sc:var(--accent)"><small>Tempo</small><b class="num">2:14</b></div>
+    </div>
+    <div class="card rev" style="text-align:left">
+      <div style="color:var(--text-2);font-weight:800;font-size:var(--fs-xs)">Pra revisar</div>
+      <div><span>3ª menor descendente</span><svg class="i" style="color:var(--primary)"><use href="#vol"/></svg></div>
+      <div><span>4ª justa harmônica</span><svg class="i" style="color:var(--primary)"><use href="#vol"/></svg></div>
+    </div>
+    <div class="foot" style="display:grid;gap:8px"><button class="btn">Continuar</button><button class="btn sec">Revisar erros agora</button></div>
+  </div>
+</div>
+<div class="anno"><b>6. Resultado</b><ul>
+<li>Estrelas entram uma a uma com animação pop (3 = ≥ 90%, 2 = ≥ 70%, 1 = concluiu).</li>
+<li>Três StatTiles: XP, Acertos, Tempo.</li>
+<li>"Pra revisar" lista os erros com botão de ouvir.</li>
+</ul></div>
+</div>
+</section>
+
+<h2>Componentes isolados</h2>
+<p class="note">Toque nos botões e nas opções: tudo afunda 4 px. A lista completa de props e estados está em docs/UI.md, seção 7.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start">
+  <div style="display:grid;gap:10px">
+    <button class="btn"><svg class="i"><use href="#play"/></svg>Primário</button>
+    <button class="btn sec">Secundário</button>
+    <div style="background:var(--primary);padding:14px;border-radius:var(--radius-lg)"><button class="btn white">Branco sobre roxo</button></div>
+    <button class="btn ok">Sucesso</button>
+    <button class="btn" style="background:var(--sun);color:var(--on-sun);box-shadow:0 var(--edge-depth) 0 var(--sun-press)">Amarelo (destaque)</button>
+  </div>
+  <div class="opts" id="optdemo">
+    <button class="opt"><span class="k">1</span>Normal</button>
+    <button class="opt sel"><span class="k">2</span>Selecionada</button>
+    <button class="opt ok"><svg class="i" style="width:20px;height:20px"><use href="#check"/></svg>Certa</button>
+    <button class="opt bad"><svg class="i" style="width:20px;height:20px"><use href="#x"/></svg>Errada</button>
+  </div>
+  <div class="skills" style="margin:0" id="sks"></div>
+</div>
+</div>
+
+<script>
+{
+const root = document.documentElement;
+const btns = document.querySelectorAll('.themes button');
+function setTheme(t){
+  root.dataset.theme = t;
+  btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  try { localStorage.setItem('et-ref-theme', t); } catch (e) {}
+}
+btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+try { const s = localStorage.getItem('et-ref-theme'); if (s) setTheme(s); } catch (e) {}
+
+document.getElementById('optdemo').addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o || o.classList.contains('ok') || o.classList.contains('bad')) return;
+  document.querySelectorAll('#optdemo .opt').forEach(x => { if (!x.classList.contains('ok') && !x.classList.contains('bad')) x.classList.remove('sel'); });
+  o.classList.add('sel');
+});
+
+const sk = [['notas','note','Notas'],['intervalos','notes','Intervalos'],['acordes','chord','Acordes'],['escalas','stairs','Escalas'],['graus','degree','Graus'],['harmonia','layers','Harmonia']];
+document.getElementById('sks').innerHTML = sk.map(([k,ic,n]) =>
+  `<div class="card skc sk-${k}" style="padding:12px"><div class="tile"><svg class="i"><use href="#${ic}"/></svg></div><b style="font-size:16px">${n}</b></div>`).join('');
+}
+</script>
+</body>
+</html>

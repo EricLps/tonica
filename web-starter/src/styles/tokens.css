@@ -1,0 +1,293 @@
+/*
+  Tônica — design tokens
+  Paleta: roxo (principal) + amarelo (segunda cor) + rosa, verde-água, azul, laranja nas habilidades.
+  Tema ativo: atributo data-theme no <html>: claro (padrão) | escuro | amplificador | contraste
+  Regra: componentes só usam estas variáveis. Nunca cor hex direto em componente.
+*/
+
+:root,
+:root[data-theme="claro"] {
+  color-scheme: light;
+  --bg: #f7f6fc;
+  --surface: #ffffff;
+  --surface-2: #efedf8;        /* trilho da barra de progresso, botão voltar */
+  --border: #e6e2f3;
+  --edge: #dcd7ee;             /* "base" 3D embaixo de cards e botões brancos */
+  --text: #241f3d;
+  --text-2: #645e7f;
+  --text-3: #9e98b5;
+  --scrim: rgba(36, 31, 61, 0.45);
+
+  --primary: #7c5cff;          /* roxo: cor principal */
+  --primary-press: #5a3fd6;
+  --primary-soft: #efeaff;
+  --primary-ink: #5b3fd9;      /* texto roxo pequeno sobre branco */
+  --on-primary: #ffffff;
+
+  --sun: #ffc83d;              /* amarelo: segunda cor (destaques, chips, XP) */
+  --sun-press: #e0a400;
+  --sun-soft: #fff5d6;
+  --sun-ink: #7a5600;
+  --on-sun: #3b2a00;
+
+  --accent: #ff6fa8;           /* rosa: destaques no texto das lições */
+  --accent-ink: #d63c7c;
+
+  --success: #2fbf71;
+  --success-press: #1f9a58;
+  --success-bg: #e5f7ed;
+  --danger: #ff4b5c;
+  --danger-press: #d63546;
+  --danger-bg: #ffe8eb;
+  --on-feedback: #ffffff;
+
+  --streak: #ff9f1a;
+  --star: #ffc83d;
+  --star-off: #e6e2f3;
+  --locked: #e6e2f3;
+  --locked-press: #cfc8e6;
+  --locked-ink: #9e98b5;
+
+  /* habilidades: cor forte (ícone, progresso) + fundo suave (azulejo do ícone) */
+  --sk-notas: #f5b400;      --sk-notas-soft: #fff5d6;
+  --sk-intervalos: #7c5cff; --sk-intervalos-soft: #efeaff;
+  --sk-acordes: #ff6fa8;    --sk-acordes-soft: #ffe6f0;
+  --sk-escalas: #16b8a6;    --sk-escalas-soft: #dcf6f2;
+  --sk-graus: #3d8bff;      --sk-graus-soft: #e3eeff;
+  --sk-harmonia: #ff8a3d;   --sk-harmonia-soft: #ffeedf;
+
+  --key-white: #ffffff;
+  --key-black: #241f3d;
+}
+
+:root[data-theme="escuro"] {
+  color-scheme: dark;
+  --bg: #141127;
+  --surface: #1e1937;
+  --surface-2: #2a2448;
+  --border: #342c57;
+  --edge: #0a0816;
+  --text: #f1eefc;
+  --text-2: #b1a9cf;
+  --text-3: #7a7199;
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --primary: #9277ff;
+  --primary-press: #5f44d8;
+  --primary-soft: rgba(146, 119, 255, 0.16);
+  --primary-ink: #b8a6ff;
+  --on-primary: #ffffff;
+
+  --sun: #ffd25a;
+  --sun-press: #c99a00;
+  --sun-soft: rgba(255, 210, 90, 0.15);
+  --sun-ink: #ffd25a;
+  --on-sun: #2a1f00;
+
+  --accent: #ff8bbb;
+  --accent-ink: #ff9fc7;
+
+  --success: #3ccf7a;
+  --success-press: #23a35a;
+  --success-bg: rgba(60, 207, 122, 0.14);
+  --danger: #ff6b78;
+  --danger-press: #c93a48;
+  --danger-bg: rgba(255, 107, 120, 0.15);
+  --on-feedback: #0b1210;
+
+  --streak: #ffb347;
+  --star: #ffd25a;
+  --star-off: #342c57;
+  --locked: #2a2448;
+  --locked-press: #0a0816;
+  --locked-ink: #7a7199;
+
+  --sk-notas: #ffd25a;      --sk-notas-soft: rgba(255, 210, 90, 0.15);
+  --sk-intervalos: #9277ff; --sk-intervalos-soft: rgba(146, 119, 255, 0.16);
+  --sk-acordes: #ff8bbb;    --sk-acordes-soft: rgba(255, 139, 187, 0.15);
+  --sk-escalas: #3fd6c3;    --sk-escalas-soft: rgba(63, 214, 195, 0.15);
+  --sk-graus: #6aa8ff;      --sk-graus-soft: rgba(106, 168, 255, 0.15);
+  --sk-harmonia: #ffa366;   --sk-harmonia-soft: rgba(255, 163, 102, 0.15);
+
+  --key-white: #ece9f7;
+  --key-black: #0a0816;
+}
+
+:root[data-theme="amplificador"] {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #161618;
+  --surface-2: #232326;
+  --border: #2e2e33;
+  --edge: #000000;
+  --text: #f4f4f5;
+  --text-2: #a1a1aa;
+  --text-3: #71717a;
+  --scrim: rgba(0, 0, 0, 0.65);
+
+  --primary: #e5292f;
+  --primary-press: #a81c21;
+  --primary-soft: rgba(229, 41, 47, 0.15);
+  --primary-ink: #ff6b70;
+  --on-primary: #ffffff;
+
+  --sun: #facc15;
+  --sun-press: #b8940b;
+  --sun-soft: rgba(250, 204, 21, 0.14);
+  --sun-ink: #facc15;
+  --on-sun: #1a1400;
+  --streak: #fb923c;
+
+  --accent: #ff6b70;
+  --accent-ink: #ff8f93;
+
+  --success: #34d399;
+  --success-press: #1f9e70;
+  --success-bg: rgba(52, 211, 153, 0.13);
+  --danger: #fb923c;           /* laranja: vermelho já é a cor principal */
+  --danger-press: #c96a1f;
+  --danger-bg: rgba(251, 146, 60, 0.14);
+  --on-feedback: #0b0b0c;
+
+  --star: #facc15;
+  --star-off: #2e2e33;
+  --locked: #232326;
+  --locked-press: #000000;
+  --locked-ink: #71717a;
+
+  --sk-notas: #e5292f;      --sk-notas-soft: rgba(229, 41, 47, 0.15);
+  --sk-intervalos: #e5292f; --sk-intervalos-soft: rgba(229, 41, 47, 0.15);
+  --sk-acordes: #e5292f;    --sk-acordes-soft: rgba(229, 41, 47, 0.15);
+  --sk-escalas: #e5292f;    --sk-escalas-soft: rgba(229, 41, 47, 0.15);
+  --sk-graus: #e5292f;      --sk-graus-soft: rgba(229, 41, 47, 0.15);
+  --sk-harmonia: #e5292f;   --sk-harmonia-soft: rgba(229, 41, 47, 0.15);
+
+  --key-white: #e4e4e7;
+  --key-black: #0b0b0c;
+}
+
+:root[data-theme="contraste"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #1a1a1a;
+  --border: #ffffff;
+  --edge: #ffffff;
+  --text: #ffffff;
+  --text-2: #ffffff;
+  --text-3: #d4d4d4;
+  --scrim: rgba(0, 0, 0, 0.8);
+
+  --primary: #ffe600;
+  --primary-press: #b8a600;
+  --primary-soft: #1a1700;
+  --primary-ink: #ffe600;
+  --on-primary: #000000;
+
+  --sun: #ffe600;
+  --sun-press: #b8a600;
+  --sun-soft: #1a1700;
+  --sun-ink: #ffe600;
+  --on-sun: #000000;
+  --streak: #ffe600;
+
+  --accent: #7fdbff;
+  --accent-ink: #7fdbff;
+
+  --success: #00ff7f;
+  --success-press: #00b35a;
+  --success-bg: #002b16;
+  --danger: #ff4d4d;
+  --danger-press: #b30000;
+  --danger-bg: #2b0000;
+  --on-feedback: #000000;
+
+  --star: #ffe600;
+  --star-off: #555555;
+  --locked: #1a1a1a;
+  --locked-press: #555555;
+  --locked-ink: #d4d4d4;
+
+  --sk-notas: #ffffff;      --sk-notas-soft: #1a1a1a;
+  --sk-intervalos: #ffffff; --sk-intervalos-soft: #1a1a1a;
+  --sk-acordes: #ffffff;    --sk-acordes-soft: #1a1a1a;
+  --sk-escalas: #ffffff;    --sk-escalas-soft: #1a1a1a;
+  --sk-graus: #ffffff;      --sk-graus-soft: #1a1a1a;
+  --sk-harmonia: #ffffff;   --sk-harmonia-soft: #1a1a1a;
+
+  --key-white: #ffffff;
+  --key-black: #000000;
+}
+
+/* ---------- tokens que não mudam com o tema ---------- */
+:root {
+  --font: "Nunito Variable", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: 13px;   /* contadores, chips */
+  --fs-sm: 15px;   /* subtítulos de card, rótulo laranja */
+  --fs-md: 17px;   /* corpo, opções, botões */
+  --fs-lg: 22px;   /* títulos de card e de folha */
+  --fs-xl: 30px;   /* título de tela ("Pronto pra treinar?") */
+  --fs-hero: 56px; /* letra da nota no KeyTile */
+
+  --fw-regular: 600;
+  --fw-bold: 800;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;    /* botões, cards de opção */
+  --radius-lg: 24px;    /* cards de habilidade e de sessão */
+  --radius-xl: 32px;    /* folha (sheet) */
+  --radius-full: 999px;
+
+  --edge-depth: 4px;    /* altura da base 3D de cards e botões */
+  --tap: 52px;          /* altura mínima de botão */
+  --content-max: 520px;
+  --nav-h: 72px;
+
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
