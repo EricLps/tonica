@@ -66,6 +66,24 @@ describe('scaleSpelled (grafia)', () => {
     expect(names('B', 'locrian')).toEqual(['B', 'C', 'D', 'E', 'F', 'G', 'A']);
   });
 
+  it('Fá♯ maior termina em Mi♯, não Fá', () => {
+    const notes = names('F#', 'major');
+    expect(notes).toEqual(['F♯', 'G♯', 'A♯', 'B', 'C♯', 'D♯', 'E♯']);
+    expect(notes).not.toContain('F');
+  });
+
+  it('Si♭ menor natural = B♭ C D♭ E♭ F G♭ A♭', () => {
+    expect(names('Bb', 'natural-minor')).toEqual(['B♭', 'C', 'D♭', 'E♭', 'F', 'G♭', 'A♭']);
+  });
+
+  it('Mi♭ menor harmônica = E♭ F G♭ A♭ B♭ C♭ D', () => {
+    expect(names('Eb', 'harmonic-minor')).toEqual(['E♭', 'F', 'G♭', 'A♭', 'B♭', 'C♭', 'D']);
+  });
+
+  it('Mi blues = E G A B♭ B D', () => {
+    expect(names('E', 'blues')).toEqual(['E', 'G', 'A', 'B♭', 'B', 'D']);
+  });
+
   it('Dó dórico = Dó Ré Mi♭ Fá Sol Lá Si♭', () => {
     expect(names('C', 'dorian')).toEqual(['C', 'D', 'E♭', 'F', 'G', 'A', 'B♭']);
   });

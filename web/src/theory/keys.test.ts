@@ -73,6 +73,66 @@ describe('campo harmônico de Lá menor', () => {
   });
 });
 
+describe('campos harmônicos completos', () => {
+  const rows = (k: Key) =>
+    harmonicField(k).map((f) => [
+      spelledName(f.root, 'letters'),
+      f.roman,
+      f.triad,
+      f.tetrad,
+    ]);
+
+  it('Dó menor melódica: i(mMaj7) ii(m7) III+(augMaj7) IV(dom7) V(dom7) vi°(m7b5) vii°(m7b5)', () => {
+    expect(rows(key('C', 'melodic-minor'))).toEqual([
+      ['C', 'i', 'minor', 'mMaj7'],
+      ['D', 'ii', 'minor', 'm7'],
+      ['E♭', 'III+', 'aug', 'augMaj7'],
+      ['F', 'IV', 'major', 'dom7'],
+      ['G', 'V', 'major', 'dom7'],
+      ['A', 'vi°', 'dim', 'm7b5'],
+      ['B', 'vii°', 'dim', 'm7b5'],
+    ]);
+  });
+
+  it('Mi frígio: i(m7) II(maj7) III(dom7) iv(m7) v°(m7b5) VI(maj7) vii(m7)', () => {
+    expect(rows(key('E', 'phrygian'))).toEqual([
+      ['E', 'i', 'minor', 'm7'],
+      ['F', 'II', 'major', 'maj7'],
+      ['G', 'III', 'major', 'dom7'],
+      ['A', 'iv', 'minor', 'm7'],
+      ['B', 'v°', 'dim', 'm7b5'],
+      ['C', 'VI', 'major', 'maj7'],
+      ['D', 'vii', 'minor', 'm7'],
+    ]);
+  });
+});
+
+describe('graus emprestados em Dó maior', () => {
+  const c = key('C', 'major');
+  const describeRoman = (roman: string) => {
+    const result = romanChord(c, roman);
+    return [spelledName(result.root, 'letters'), result.chord];
+  };
+
+  it('♭VII = Si♭ maior, ♭VI = Lá♭ maior, ♭III = Mi♭ maior', () => {
+    expect(describeRoman('♭VII')).toEqual(['B♭', 'major']);
+    expect(describeRoman('♭VI')).toEqual(['A♭', 'major']);
+    expect(describeRoman('♭III')).toEqual(['E♭', 'major']);
+  });
+
+  it('iv = Fá menor, V7 = Sol dom7, viiø7 = Si m7b5', () => {
+    expect(describeRoman('iv')).toEqual(['F', 'minor']);
+    expect(describeRoman('V7')).toEqual(['G', 'dom7']);
+    expect(describeRoman('viiø7')).toEqual(['B', 'm7b5']);
+  });
+
+  it('notas MIDI dos graus emprestados', () => {
+    expect(romanChord(c, '♭VI').midi).toEqual([68, 72, 75]); // Lá♭ Dó Mi♭
+    expect(romanChord(c, '♭III').midi).toEqual([63, 67, 70]); // Mi♭ Sol Si♭
+    expect(romanChord(c, 'iv').midi).toEqual([65, 68, 72]); // Fá Lá♭ Dó
+  });
+});
+
 describe('campo harmônico: todos os modos', () => {
   it('cada grau de cada modo cai em um acorde catalogado', () => {
     for (const mode of Object.keys(SCALES) as HeptatonicScaleId[]) {

@@ -84,6 +84,18 @@ describe('transposeSpelled (grafia correta)', () => {
     expect(up('Gb', 'M3')).toBe('B♭');
   });
 
+  it('enarmonia: 3ª menor de Mi é Sol (não Fá𝄪)', () => {
+    const result = up('E', 'm3');
+    expect(result).toBe('G');
+    expect(result).not.toBe('F𝄪');
+  });
+
+  it('enarmonia: 6ª menor de Dó é Lá♭ (não Sol♯)', () => {
+    const result = up('C', 'm6');
+    expect(result).toBe('A♭');
+    expect(result).not.toBe('G♯');
+  });
+
   it('trítono conta como 4ª aumentada: Dó → Fá♯', () => {
     expect(up('C', 'TT')).toBe('F♯');
   });
