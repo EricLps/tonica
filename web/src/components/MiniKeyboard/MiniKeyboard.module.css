@@ -1,0 +1,79 @@
+.keyboard {
+  position: relative;
+  width: 100%;
+  /* reserva o espaço da base 3D das teclas brancas */
+  padding-bottom: var(--edge-depth);
+}
+
+.whites {
+  display: flex;
+  gap: 2px;
+}
+
+.white,
+.black {
+  padding: 0;
+  font: inherit;
+  transition:
+    transform var(--dur-fast),
+    background var(--dur-fast);
+}
+
+button.white,
+button.black {
+  cursor: pointer;
+}
+
+.white {
+  flex: 1;
+  height: 96px;
+  border: 2px solid var(--border);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--key-white);
+  box-shadow: 0 var(--edge-depth) 0 var(--edge);
+}
+
+.black {
+  position: absolute;
+  top: 0;
+  height: 58px;
+  border: 0;
+  border-radius: 0 0 6px 6px;
+  background: var(--key-black);
+  /* fica sobre as brancas; a borda clara separa do fundo escuro nos temas escuros */
+  box-shadow: 0 0 0 2px var(--surface);
+  z-index: 1;
+}
+
+button.white:active {
+  transform: translateY(var(--edge-depth));
+  box-shadow: 0 0 0 var(--edge);
+}
+
+.played {
+  background: var(--primary);
+  border-color: var(--primary-press);
+}
+
+.answer {
+  background: var(--success);
+  border-color: var(--success-press);
+}
+
+/* as pretas não têm borda própria: a cor de destaque vem só do fundo */
+.black.played,
+.black.answer {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .white,
+  .black {
+    transition: none;
+  }
+
+  button.white:active {
+    transform: none;
+    filter: brightness(0.95);
+  }
+}

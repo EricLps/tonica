@@ -1,0 +1,40 @@
+.tile {
+  overflow: hidden;
+  border: 2px solid var(--cor);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 var(--edge-depth) 0 var(--cor);
+  text-align: center;
+  /* reserva o espaço da base 3D */
+  margin-bottom: var(--edge-depth);
+}
+
+.sun {
+  --cor: var(--sun-press);
+}
+
+.success {
+  --cor: var(--success);
+}
+
+.accent {
+  --cor: var(--accent);
+}
+
+.label {
+  display: block;
+  padding: 5px;
+  background: var(--cor);
+  color: var(--on-primary);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.value {
+  display: block;
+  padding: 10px 4px;
+  color: var(--cor);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}

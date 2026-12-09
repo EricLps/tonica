@@ -4,6 +4,8 @@ import { ChoiceCard } from '../../components/ChoiceCard/ChoiceCard';
 import { FactList } from '../../components/FactList/FactList';
 import { FeedbackSheet } from '../../components/FeedbackSheet/FeedbackSheet';
 import { KeyTile } from '../../components/KeyTile/KeyTile';
+import { MiniKeyboard } from '../../components/MiniKeyboard/MiniKeyboard';
+import { StatTile } from '../../components/StatTile/StatTile';
 import { OptionCard } from '../../components/OptionCard/OptionCard';
 import { PlayButton } from '../../components/PlayButton/PlayButton';
 import { Sheet } from '../../components/Sheet/Sheet';
@@ -293,6 +295,23 @@ export function Galeria() {
         <div className={styles.linhaCentro}>
           <KeyTile label="Mi" />
           <KeyTile label="Sol♯" />
+        </div>
+      </Secao>
+
+      <Secao titulo="MiniKeyboard">
+        <Rotulo>Dó → Mi (tocadas, roxo)</Rotulo>
+        <MiniKeyboard range={[60, 71]} highlight={[60, 64]} />
+        <Rotulo>sua resposta em roxo, a certa em verde (Dó → Sol♯ vs Dó → Sol)</Rotulo>
+        <MiniKeyboard range={[58, 74]} highlight={[60, 68]} answer={[60, 67]} />
+        <Rotulo>interativo: toque numa tecla</Rotulo>
+        <MiniKeyboard range={[60, 72]} onKeyPress={(m) => void audio.play([m], { mode: 'melodic' })} />
+      </Secao>
+
+      <Secao titulo="StatTile">
+        <div className={styles.tres}>
+          <StatTile label="XP" value="+85" tone="sun" />
+          <StatTile label="Acertos" value="8/10" tone="success" />
+          <StatTile label="Tempo" value="2:14" tone="accent" />
         </div>
       </Secao>
 
